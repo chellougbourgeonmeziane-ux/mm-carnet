@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>/* installed app: straight into the carnet, no page in between */
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) { document.documentElement.className = 'app'; location.replace('https://claude.ai/artifact/7RxUJUxi22h33uq85s5PT3'); }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mez & Maialen</title>
 <meta name="theme-color" content="#5a1a24">
@@ -12,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%}
+.app main,.app body::before{display:none}
 body{display:grid;place-items:center;text-align:center;color:#e9cf8f;
   background:radial-gradient(ellipse at 50% 40%,rgba(255,170,170,.18),transparent 60%),radial-gradient(ellipse at 50% 110%,rgba(0,0,0,.55),transparent 65%),url(cuir.jpg) center/420px,#7a2a36;
   font-family:"IM Fell English",Georgia,serif;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
@@ -41,10 +44,6 @@ a:focus-visible{outline:3px solid #f3dc9e;outline-offset:3px}
 </main>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-  document.getElementById('msg').textContent = 'On ouvre le carnet…';
-  setTimeout(()=>location.replace(document.getElementById('go').href), 1200);
-}
 </script>
 </body>
 </html>
