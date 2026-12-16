@@ -46,6 +46,7 @@ a:focus-visible{outline:3px solid #f3dc9e;outline-offset:3px}
   <a id="go" href="https://claude.ai/artifact/7RxUJUxi22h33uq85s5PT3">Ouvrir le carnet</a>
 </main>
 <script>
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.getElementById('msg').textContent = "Pour l'installer : bouton Partager de Safari, puis « Sur l'écran d'accueil ».";
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
