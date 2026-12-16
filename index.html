@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mez & Maialen</title>
+<meta name="theme-color" content="#6e1f2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#6e1f2a;color:#f6eedc;font-family:Caveat,cursive}
+body{display:grid;place-items:center;text-align:center}
+h1{font-size:72px;margin:0;line-height:1}h1 b{color:#e0a91a;font-weight:700}
+p{font-size:26px;margin:12px 0 0;opacity:.85}
+a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:999px;background:#e0a91a;color:#3a0e15;font-size:26px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>M<b>&amp;</b>M</h1>
+  <p id="msg">Pour l'installer : menu ⋮ de Chrome, puis « Installer l'application ».</p>
+  <a id="go" href="https://claude.ai/artifact/7RxUJUxi22h33uq85s5PT3">Ouvrir le carnet</a>
+</main>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  document.getElementById('msg').textContent = 'On ouvre le carnet…';
+  setTimeout(()=>location.replace(document.getElementById('go').href), 600);
+}
+</script>
+</body>
+</html>
